@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Lista de Usuários</title>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Usuários Cadastrados</h2>
+
+        <table class="tabela-estilizada">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Senha</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaUsuarios"></tbody>
+        </table>
+
+        <div class="acoes" style="margin-top: 20px;">
+            <button class="botao" onclick="voltar()">Voltar ao Cadastro</button>
+        </div>
+    </div>
+
+    <script>
+        let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+        const tabela = document.getElementById("tabelaUsuarios");
+
+        function renderizarTabela() {
+            tabela.innerHTML = ""; // Limpa a tabela antes de desenhar
+
+            if (usuarios.length === 0) {
+                tabela.innerHTML = "<tr><td colspan='4' style='text-align:center;'>Nenhum usuário cadastrado</td></tr>";
+            } else {
+                usuarios.forEach(function(usuario, index) {
+                    const linha = document.createElement("tr");
+
+                    linha.innerHTML = `
+                        <td>${usuario.nome}</td>
+                        <td>${usuario.email}</td>
+                        <td>••••••</td> <td>
+                            <button class="btn-excluir" onclick="excluirUsuario(${index})">
+                                Excluir
+                            </button>
+                        </td>
+                    `;
+                    tabela.appendChild(linha);
+                });
+            }
+        }
+
+        
+        function excluirUsuario(index) {
+            if (confirm("Tem certeza que deseja excluir este cadastro?")) {
+                usuarios.splice(index, 1); // Remove do array
+                localStorage.setItem("usuarios", JSON.stringify(usuarios)); // Salva a nova lista
+                renderizarTabela(); // Atualiza a tela na hora
+            }
+        }
+
+        renderizarTabela();
+
+        function voltar() {
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>
